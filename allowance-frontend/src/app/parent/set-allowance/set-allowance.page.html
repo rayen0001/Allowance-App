@@ -1,0 +1,99 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'setAllowance.title' | transloco }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/settings']">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="page-header">
+    <h1>{{ 'setAllowance.header' | transloco }}</h1>
+    <p>{{ 'setAllowance.subtitle' | transloco }}</p>
+  </div>
+
+  @if (isLoading) {
+  <div class="loading-container">
+    <ion-spinner></ion-spinner>
+  </div>
+  }
+
+  <form (ngSubmit)="submit()">
+    <ion-card>
+      <ion-card-content>
+        <ion-item lines="none">
+          <ion-label position="stacked">{{ 'setAllowance.selectChild' | transloco }}</ion-label>
+          <ion-select [(ngModel)]="selectedChild" name="child"
+            placeholder="{{ 'setAllowance.chooseChild' | transloco }}" interface="action-sheet">
+            @for (child of children; track child._id) {
+            <ion-select-option [value]="child._id">
+              {{ child.name }}
+            </ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+
+        <!-- Allowance -->
+        <ion-item lines="none" class="amount-item">
+          <ion-label position="stacked">{{ 'setAllowance.allowance' | transloco }}</ion-label>
+          <div class="amount-input-wrapper">
+            <span class="currency-symbol">{{currency}}</span>
+            <ion-input type="number" [(ngModel)]="allowance" name="allowance" placeholder="0.00" step="0.01"
+              min="0"></ion-input>
+          </div>
+        </ion-item>
+
+        <!-- Budget -->
+        <ion-item lines="none" class="amount-item">
+          <ion-label position="stacked">{{ 'setAllowance.budget' | transloco }}</ion-label>
+          <div class="amount-input-wrapper">
+            <span class="currency-symbol">{{currency}}</span>
+            <ion-input type="number" [(ngModel)]="budget" name="budget" placeholder="0.00" step="0.01"
+              min="0"></ion-input>
+          </div>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">{{ 'setAllowance.note' | transloco }}</ion-label>
+          <ion-textarea [(ngModel)]="note" name="note" placeholder="{{ 'setAllowance.notePlaceholder' | transloco }}"
+            rows="3"></ion-textarea>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Quick amounts -->
+    <div class="quick-amounts">
+      <h3>{{ 'setAllowance.quickAmounts' | transloco }}</h3>
+      <div class="amount-buttons">
+        <ion-button fill="outline" (click)="setQuickAmount(200, 'budget')">{{currency}}200 {{ 'setAllowance.budget' | transloco
+          }}</ion-button>
+        <ion-button fill="outline" (click)="setQuickAmount(400, 'budget')">{{currency}}400 {{ 'setAllowance.budget' | transloco
+          }}</ion-button>
+        <div>
+          <ion-button fill="outline" (click)="setQuickAmount(5, 'allowance')">{{currency}}5 {{ 'setAllowance.allowance' | transloco
+            }}</ion-button>
+          <ion-button fill="outline" (click)="setQuickAmount(10, 'allowance')">{{currency}}10 {{ 'setAllowance.allowance' |
+            transloco }}</ion-button>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-section">
+      <ion-button expand="block" type="submit" size="large"
+        [disabled]="!selectedChild || ((!allowance || allowance <=0) && (!budget || budget <=0)) || isLoading">
+        @if (isLoading) {
+        <ion-spinner slot="start"></ion-spinner>
+        } @else {
+        <ion-icon slot="start" name="cash"></ion-icon>
+        }
+        {{ 'setAllowance.submit' | transloco }}
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

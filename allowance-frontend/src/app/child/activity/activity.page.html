@@ -1,0 +1,200 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'activity.title' | transloco }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/settings']">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="selectedSegment" (ionChange)="segmentChanged($event)">
+      <ion-segment-button value="spending">
+        <ion-label>{{ 'activity.spending' | transloco }}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="requests">
+        <ion-label>{{ 'activity.requests' | transloco }}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="goals">
+        <ion-label>{{ 'activity.goals' | transloco }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (isLoading) {
+    <div class="loading-container">
+      <ion-spinner></ion-spinner>
+    </div>
+  }
+
+  @if (selectedSegment === 'spending' && !isLoading) {
+    <div class="tab-content">
+      <div class="content-wrapper">
+        <div class="summary-card">
+          <h2>{{ 'activity.spending_total' | transloco }}</h2>
+          <p class="amount">{{currency}}{{ getTotalSpending() }}</p>
+        </div>
+
+        @for (spending of spendingList; track spending._id) {
+          <ion-card class="activity-card">
+            <ion-card-content>
+              <div class="card-row">
+                <div class="icon-wrapper spending-icon">
+                  <ion-icon name="arrow-up-circle"></ion-icon>
+                </div>
+                <div class="card-details">
+                  <h3>{{ spending.description }}</h3>
+                  <p class="category">{{ spending.category || 'other' }}</p>
+                  <p class="date">{{ formatDate(spending.date) }}</p>
+                  @if (spending.notes) {
+                    <p class="notes">{{ spending.notes }}</p>
+                  }
+                </div>
+                <div class="amount-wrapper negative">
+                  -{{currency}}{{ spending.amount.toFixed(2) }}
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        }
+
+        @if (spendingList.length === 0) {
+          <ion-card class="empty-state">
+            <ion-card-content>
+              <ion-icon name="cart"></ion-icon>
+              <p>{{ 'activity.no_spending' | transloco }}</p>
+            </ion-card-content>
+          </ion-card>
+        }
+      </div>
+    </div>
+  }
+
+  @if (selectedSegment === 'requests' && !isLoading) {
+    <div class="tab-content">
+      <div class="content-wrapper">
+        @for (request of requestsList; track request._id) {
+          <ion-card class="activity-card">
+            <ion-card-content>
+              <div class="card-row">
+                <div class="icon-wrapper request-icon">
+                  <ion-icon name="hand-right"></ion-icon>
+                </div>
+                <div class="card-details">
+                  <h3>{{ request.reason }}</h3>
+                  <p class="date">{{ formatDate(request.date) }}</p>
+                  <ion-badge [color]="getStatusColor(request.status)">
+                    <ion-icon [name]="getStatusIcon(request.status)"></ion-icon>
+                    {{ request.status | titlecase }}
+                  </ion-badge>
+                </div>
+                <div class="amount-wrapper">
+                  {{currency}}{{ request.amount.toFixed(2) }}
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        }
+
+        @if (requestsList.length === 0) {
+          <ion-card class="empty-state">
+            <ion-card-content>
+              <ion-icon name="hand-right"></ion-icon>
+              <p>{{ 'activity.no_requests' | transloco }}</p>
+            </ion-card-content>
+          </ion-card>
+        }
+      </div>
+    </div>
+  }
+
+  @if (selectedSegment === 'goals' && !isLoading) {
+    <div class="tab-content">
+      <div class="content-wrapper">
+        @for (goal of goalsList; track goal._id) {
+          <ion-card class="activity-card goal-card">
+            <ion-card-header>
+              <div class="goal-header">
+                <div class="goal-icon">
+                  <ion-icon name="trophy" [color]="isGoalComplete(goal) ? 'warning' : 'primary'"></ion-icon>
+                </div>
+                <div class="goal-title-section">
+                  <ion-card-title>{{ goal.title }}</ion-card-title>
+                  <p class="goal-deadline">{{ 'activity.goal_target' | transloco }}: {{ formatDate(goal.deadline) }}</p>
+                </div>
+              </div>
+            </ion-card-header>
+            
+            <ion-card-content>
+              @if (goal.description) {
+                <p class="goal-description">{{ goal.description }}</p>
+              }
+              
+              <div class="goal-progress">
+                <div class="progress-info">
+                  <span class="current">{{currency}}{{ goal.currentAmount.toFixed(2) }}</span>
+                  <span class="target">{{ 'activity.of' | transloco }} {{currency}}{{ goal.targetAmount.toFixed(2) }}</span>
+                </div>
+                <div class="progress-bar">
+                  <div 
+                    class="progress-fill" 
+                    [style.width.%]="getGoalProgress(goal)"
+                    [class.complete]="isGoalComplete(goal)">
+                  </div>
+                </div>
+                <div class="progress-percentage">
+                  {{ getGoalProgress(goal).toFixed(0) }}%
+                </div>
+              </div>
+              
+              <div class="goal-actions">
+                @if (!isGoalComplete(goal)) {
+                  <ion-button 
+                    expand="block" 
+                    fill="outline" 
+                    size="small"
+                    (click)="contributeToGoal(goal)">
+                    <ion-icon slot="start" name="cash"></ion-icon>
+                    {{ 'activity.contribute' | transloco }}
+                  </ion-button>
+                }
+                
+                @if (isGoalComplete(goal)) {
+                  <ion-badge color="success" class="goal-badge">
+                    <ion-icon name="checkmark-circle"></ion-icon>
+                    {{ 'activity.goal_achieved' | transloco }}
+                  </ion-badge>
+                }
+              </div>
+            </ion-card-content>
+          </ion-card>
+        }
+
+        @if (goalsList.length === 0) {
+          <ion-card class="empty-state">
+            <ion-card-content>
+              <ion-icon name="trophy"></ion-icon>
+              <p>{{ 'activity.no_goals' | transloco }}</p>
+            </ion-card-content>
+          </ion-card>
+        }
+        
+        <ion-button
+          expand="block"
+          color="primary"
+          class="add-goal-btn"
+          (click)="addNewGoal()"
+        >
+          <ion-icon name="add" slot="start"></ion-icon>
+          {{ 'activity.create_goal.title' | transloco }}
+        </ion-button>
+      </div>
+    </div>
+  }
+</ion-content>

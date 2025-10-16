@@ -1,0 +1,214 @@
+{
+  "settings": {
+    "title": "Paramètres",
+    "sections": {
+      "security": "Sécurité",
+      "appearance": "Apparence",
+      "preferences": "Préférences",
+      "data": "Données"
+    },
+    "pin": {
+      "title": "Code PIN",
+      "desc": "Protégez votre application avec un code PIN à 6 chiffres",
+      "enter": "Entrez un code PIN à 6 chiffres",
+      "confirm": "Confirmez votre code PIN",
+      "mismatch": "Les codes PIN ne correspondent pas. Veuillez réessayer."
+    },
+  "lockTimer": {
+    "title": "Minuteur de verrouillage automatique",
+    "immediate": "Immédiatement",
+    "1min": "Après 1 minute",
+    "5min": "Après 5 minutes",
+    "15min": "Après 15 minutes",
+    "never": "Jamais"
+  },
+    "theme": {
+      "title": "Thème",
+      "light": "Clair",
+      "dark": "Sombre",
+      "system": "Système"
+    },
+    "language": {
+      "title": "Langue",
+      "en": "Anglais",
+      "fr": "Français",
+      "ar": "Arabe"
+    },
+    "currency": "Devise",
+    "notifications": {
+      "title": "Notifications",
+      "desc": "Recevez les notifications de l’application"
+    },
+    "clear": {
+      "title": "Effacer toutes les données",
+      "desc": "Cela réinitialisera tous les paramètres et données",
+      "alert": {
+        "header": "Confirmer",
+        "cancel": "Annuler",
+        "confirm": "Oui, Effacer"
+      }
+    },
+    "appInfo": "Gestionnaire d’allocations v1.0.0",
+    "cancel": "Annuler",
+    "userInfo": {
+      "desc":"Information Utilisateur",
+      "title": "Informations de l'utilisateur",
+      "name": "Nom d'utilisateur",
+      "linkCode": "Code de liaison"
+    }
+  },
+  "auth": {
+    "title": "Gestion des allocations",
+    "welcome": "Bienvenue",
+    "subtitle": "Gérez les allocations de votre famille",
+    "login": "Connexion",
+    "signup": "Inscription",
+    "email": "Email",
+    "password": "Mot de passe",
+    "confirm_password": "Confirmer le mot de passe",
+    "password_mismatch": "Les mots de passe ne correspondent pas",
+    "name": "Nom",
+    "parent": "Parent",
+    "child": "Enfant",
+    "parent_link_code": "Code de lien du parent"
+  },
+  "pinLock": {
+    "title": "Entrer le code PIN",
+    "subtitle": "Entrez votre code PIN pour continuer"
+  },
+  "dashboard": {
+    "title": "Mon Argent",
+    "balance": {
+      "label": "Votre Solde",
+      "subtitle": "Continuez à économiser !"
+    },
+    "actions": {
+      "request": "Demander de l'argent",
+      "spend": "Enregistrer une dépense"
+    },
+    "recent": {
+      "title": "Activité récente",
+      "viewAll": "Voir tout",
+      "empty": "Aucune transaction pour le moment"
+    },
+    "request": {
+      "title": "Demander de l'argent",
+      "amountLabel": "Montant ($)",
+      "amountPlaceholder": "0.00",
+      "reasonLabel": "Raison",
+      "reasonPlaceholder": "Pourquoi avez-vous besoin d'argent ?",
+      "send": "Envoyer la demande"
+    },
+    "spend": {
+      "title": "Enregistrer une dépense",
+      "amountLabel": "Montant dépensé ($)",
+      "amountPlaceholder": "0.00",
+      "descriptionLabel": "Qu'avez-vous acheté ?",
+      "descriptionPlaceholder": "ex: Snacks, Livres, Jeux",
+      "categoryLabel": "Catégorie (optionnel)",
+      "categoryPlaceholder": "Sélectionner une catégorie",
+      "categories": {
+        "food": "Nourriture et boissons",
+        "entertainment": "Divertissement",
+        "shopping": "Shopping",
+        "transport": "Transport",
+        "other": "Autre"
+      },
+      "notesLabel": "Notes (optionnel)",
+      "notesPlaceholder": "Détails supplémentaires...",
+      "submit": "Enregistrer la dépense"
+    }
+  },
+  "activity": {
+    "title": "Activité",
+    "spending": "Dépenses",
+    "requests": "Demandes",
+    "goals": "Objectifs",
+    "spending_total": "Total dépensé ce mois-ci",
+    "no_spending": "Aucune dépense enregistrée pour le moment",
+    "no_requests": "Aucune demande pour le moment",
+    "goal_target": "Objectif",
+    "of": "sur",
+    "contribute": "Contribuer",
+    "goal_achieved": "Objectif atteint !",
+    "no_goals": "Aucun objectif défini",
+    "create_goal": {
+      "title": "Créer un nouvel objectif",
+      "title_placeholder": "Titre de l’objectif (ex : Nouveau téléphone)",
+      "target_placeholder": "Montant cible",
+      "deadline_placeholder": "Date limite",
+      "description_placeholder": "Description (facultatif)",
+      "cancel": "Annuler",
+      "confirm": "Créer"
+    },
+    "contribute_goal": {
+      "title": "Contribuer à {{goal}}",
+      "message": "Progression actuelle :",
+      "placeholder": "Montant à ajouter",
+      "cancel": "Annuler",
+      "confirm": "Ajouter"
+    }
+  },
+  "childSpending": {
+    "title": "Dépenses de {{name}}",
+    "activityTitle": "Activité de {{name}}",
+    "activitySubtitle": "Suivez les dépenses et les habitudes financières",
+    "overview": {
+      "title": "Vue mensuelle",
+      "balance": "Solde actuel",
+      "spent": "Dépensé ce mois-ci"
+    },
+    "budget": {
+      "label": "Budget mensuel",
+      "remaining": "restant"
+    },
+    "transactions": {
+      "title": "Transactions récentes"
+    },
+    "empty": {
+      "title": "Aucune transaction pour le moment",
+      "subtitle": "{{name}} n’a effectué aucun achat ce mois-ci"
+    }
+  },
+  "dashboard-p": {
+    "welcome": "Bon retour {{username}}!",
+    "subtitle": "Gérez les allocations de vos enfants",
+    "pendingRequests": "{{count}} demande{{count > 1 ? 's' : ''}} en attente",
+    "tapToReview": "Touchez pour consulter",
+    "quickActions": {
+      "title": "Actions rapides",
+      "setAllowance": "Définir une allocation",
+      "requests": "Demandes"
+    },
+    "children": {
+      "title": "Vos enfants",
+      "balance": "Solde",
+      "empty": "Aucun enfant ajouté pour le moment"
+    }
+  },
+  "setAllowance": {
+    "allowance": "Allocation",
+    "budget": "Budget",
+    "title": "Définir une allocation",
+    "header": "Donner une allocation",
+    "subtitle": "Ajoutez de l'argent au solde de votre enfant",
+    "selectChild": "Sélectionner un enfant",
+    "chooseChild": "Choisissez un enfant",
+    "amount": "Montant",
+    "note": "Remarque (facultatif)",
+    "notePlaceholder": "ex : Allocation hebdomadaire",
+    "quickAmounts": "Montants rapides",
+    "submit": "Donner l'allocation"
+  },
+  "requests": {
+    "title": "Demandes d'argent",
+    "header": "Demandes en attente",
+    "subtitle": "Examinez et approuvez les demandes d'argent de vos enfants",
+    "reject": "Refuser",
+    "approve": "Approuver",
+    "empty": {
+      "title": "Tout est à jour !",
+      "message": "Aucune demande en attente pour le moment"
+    }
+  }
+}

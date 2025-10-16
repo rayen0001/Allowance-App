@@ -1,0 +1,214 @@
+{
+  "settings": {
+    "title": "Settings",
+    "sections": {
+      "security": "Security",
+      "appearance": "Appearance",
+      "preferences": "Preferences",
+      "data": "Data"
+    },
+    "pin": {
+      "title": "PIN Code",
+      "desc": "Protect your app with a 6-digit PIN",
+      "enter": "Enter a 6-digit PIN",
+      "confirm": "Confirm your PIN",
+      "mismatch": "PINs do not match. Please try again."
+    },
+    "lockTimer": {
+      "title": "Auto-lock timer",
+      "immediate": "Immediately",
+      "1min": "After 1 minute",
+      "5min": "After 5 minutes",
+      "15min": "After 15 minutes",
+      "never": "Never"
+    },
+    "theme": {
+      "title": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "language": {
+      "title": "Language",
+      "en": "English",
+      "fr": "French",
+      "ar": "Arabic"
+    },
+    "currency": "Currency",
+    "notifications": {
+      "title": "Notifications",
+      "desc": "Receive app notifications"
+    },
+    "clear": {
+      "title": "Clear All Data",
+      "desc": "This will reset all settings and data",
+      "alert": {
+        "header": "Confirm",
+        "cancel": "Cancel",
+        "confirm": "Yes, Clear"
+      }
+    },
+    "appInfo": "Allowance Manager v1.0.0",
+    "cancel": "Cancel",
+    "userInfo": {
+      "desc":"User Information",
+      "title": "User Information",
+      "name": "User name",
+      "linkCode": "Link Code"
+    }
+  },
+  "auth": {
+    "title": "Allowance Manager",
+    "welcome": "Welcome",
+    "subtitle": "Manage your family's allowances",
+    "login": "Login",
+    "signup": "Sign Up",
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm Password",
+    "password_mismatch": "Passwords do not match",
+    "name": "Name",
+    "parent": "Parent",
+    "child": "Child",
+    "parent_link_code": "Parent Link Code"
+  },
+  "pinLock": {
+    "title": "Enter PIN",
+    "subtitle": "Enter your PIN code to continue"
+  },
+  "dashboard": {
+    "title": "My Money",
+    "balance": {
+      "label": "Your Balance",
+      "subtitle": "Keep saving!"
+    },
+    "actions": {
+      "request": "Request Money",
+      "spend": "Record Spending"
+    },
+    "recent": {
+      "title": "Recent Activity",
+      "viewAll": "View All",
+      "empty": "No transactions yet"
+    },
+    "request": {
+      "title": "Request Money",
+      "amountLabel": "Amount ($)",
+      "amountPlaceholder": "0.00",
+      "reasonLabel": "Reason",
+      "reasonPlaceholder": "What do you need money for?",
+      "send": "Send Request"
+    },
+    "spend": {
+      "title": "Record Spending",
+      "amountLabel": "Amount Spent ($)",
+      "amountPlaceholder": "0.00",
+      "descriptionLabel": "What did you buy?",
+      "descriptionPlaceholder": "e.g., Snacks, Books, Games",
+      "categoryLabel": "Category (Optional)",
+      "categoryPlaceholder": "Select category",
+      "categories": {
+        "food": "Food & Drinks",
+        "entertainment": "Entertainment",
+        "shopping": "Shopping",
+        "transport": "Transport",
+        "other": "Other"
+      },
+      "notesLabel": "Notes (Optional)",
+      "notesPlaceholder": "Any additional details...",
+      "submit": "Record Spending"
+    }
+  },
+  "activity": {
+    "title": "Activity",
+    "spending": "Spending",
+    "requests": "Requests",
+    "goals": "Goals",
+    "spending_total": "Total Spent This Month",
+    "no_spending": "No spending recorded yet",
+    "no_requests": "No requests yet",
+    "goal_target": "Target",
+    "of": "of",
+    "contribute": "Contribute",
+    "goal_achieved": "Goal Achieved!",
+    "no_goals": "No goals set yet",
+    "create_goal": {
+      "title": "Create New Goal",
+      "title_placeholder": "Goal title (e.g., New Phone)",
+      "target_placeholder": "Target amount",
+      "deadline_placeholder": "Deadline",
+      "description_placeholder": "Description (optional)",
+      "cancel": "Cancel",
+      "confirm": "Create"
+    },
+    "contribute_goal": {
+      "title": "Contribute to {{goal}}",
+      "message": "Current progress:",
+      "placeholder": "Amount to add",
+      "cancel": "Cancel",
+      "confirm": "Add"
+    }
+  },
+  "childSpending": {
+    "title": "{{name}}'s Spending",
+    "activityTitle": "{{name}}'s Activity",
+    "activitySubtitle": "Track spending and financial habits",
+    "overview": {
+      "title": "Monthly Overview",
+      "balance": "Current Balance",
+      "spent": "Spent This Month"
+    },
+    "budget": {
+      "label": "Monthly Budget",
+      "remaining": "remaining"
+    },
+    "transactions": {
+      "title": "Recent Transactions"
+    },
+    "empty": {
+      "title": "No transactions yet",
+      "subtitle": "{{name}} hasn't made any purchases this month"
+    }
+  },
+  "dashboard-p": {
+    "welcome": "Welcome back,{{username}} !",
+    "subtitle": "Manage your children's allowances",
+    "pendingRequests": "{{count}} pending request{{count > 1 ? 's' : ''}}",
+    "tapToReview": "Tap to review",
+    "quickActions": {
+      "title": "Quick Actions",
+      "setAllowance": "Set Allowance",
+      "requests": "Requests"
+    },
+    "children": {
+      "title": "Your Children",
+      "balance": "Balance",
+      "empty": "No children added yet"
+    }
+  },
+  "setAllowance": {
+    "title": "Set Allowance",
+    "allowance": "Allowance",
+    "budget": "Budget",
+    "header": "Give Allowance",
+    "subtitle": "Add money to your child's balance",
+    "selectChild": "Select Child",
+    "chooseChild": "Choose a child",
+    "amount": "Amount",
+    "note": "Note (Optional)",
+    "notePlaceholder": "e.g., Weekly allowance",
+    "quickAmounts": "Quick Amounts",
+    "submit": "Give Allowance"
+  },
+  "requests": {
+    "title": "Money Requests",
+    "header": "Pending Requests",
+    "subtitle": "Review and approve money requests from your children",
+    "reject": "Reject",
+    "approve": "Approve",
+    "empty": {
+      "title": "All caught up!",
+      "message": "No pending requests at the moment"
+    }
+  }
+}

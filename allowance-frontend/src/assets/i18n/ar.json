@@ -1,0 +1,214 @@
+{
+  "settings": {
+    "title": "الإعدادات",
+    "sections": {
+      "security": "الأمان",
+      "appearance": "المظهر",
+      "preferences": "التفضيلات",
+      "data": "البيانات"
+    },
+    "pin": {
+      "title": "رمز التعريف الشخصي",
+      "desc": "قم بحماية التطبيق باستخدام رمز مكون من 6 أرقام",
+      "enter": "أدخل رمز PIN مكون من 6 أرقام",
+      "confirm": "قم بتأكيد رمز PIN الخاص بك",
+      "mismatch": "الرموز غير متطابقة، حاول مرة أخرى."
+    },
+  "lockTimer": {
+    "title": "مؤقت القفل التلقائي",
+    "immediate": "فوراً",
+    "1min": "بعد دقيقة واحدة",
+    "5min": "بعد 5 دقائق",
+    "15min": "بعد 15 دقيقة",
+    "never": "أبداً"
+  },
+    "theme": {
+      "title": "السمة",
+      "light": "فاتح",
+      "dark": "داكن",
+      "system": "النظام"
+    },
+    "language": {
+      "title": "اللغة",
+      "en": "الإنجليزية",
+      "fr": "الفرنسية",
+      "ar": "العربية"
+    },
+    "currency": "العملة",
+    "notifications": {
+      "title": "الإشعارات",
+      "desc": "استقبل إشعارات التطبيق"
+    },
+    "clear": {
+      "title": "مسح جميع البيانات",
+      "desc": "سيؤدي هذا إلى إعادة تعيين جميع الإعدادات والبيانات",
+      "alert": {
+        "header": "تأكيد",
+        "cancel": "إلغاء",
+        "confirm": "نعم، امسح"
+      }
+    },
+    "appInfo": "مدير المصروفات v1.0.0",
+    "cancel": "إلغاء",
+    "userInfo": {
+      "desc": "معلومات المستخدم",
+      "title": "معلومات المستخدم",
+      "name": "اسم المستخدم",
+      "linkCode": "رمز الربط"
+    }
+  },
+  "auth": {
+    "title": "مدير المصروف",
+    "welcome": "مرحبًا",
+    "subtitle": "قم بإدارة مصروفات العائلة",
+    "login": "تسجيل الدخول",
+    "signup": "إنشاء حساب",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "confirm_password": "تأكيد كلمة المرور",
+    "password_mismatch": "كلمتا المرور غير متطابقتين",
+    "name": "الاسم",
+    "parent": "الوالد",
+    "child": "الطفل",
+    "parent_link_code": "رمز ربط الوالد"
+  },
+  "pinLock": {
+    "title": "أدخل الرمز السري",
+    "subtitle": "أدخل الرمز السري للمتابعة"
+  },
+  "dashboard": {
+    "title": "أموالي",
+    "balance": {
+      "label": "رصيدك الحالي",
+      "subtitle": "واصل الادخار!"
+    },
+    "actions": {
+      "request": "طلب مال",
+      "spend": "تسجيل إنفاق"
+    },
+    "recent": {
+      "title": "النشاط الأخير",
+      "viewAll": "عرض الكل",
+      "empty": "لا توجد معاملات بعد"
+    },
+    "request": {
+      "title": "طلب مال",
+      "amountLabel": "المبلغ ($)",
+      "amountPlaceholder": "0.00",
+      "reasonLabel": "السبب",
+      "reasonPlaceholder": "لماذا تحتاج المال؟",
+      "send": "إرسال الطلب"
+    },
+    "spend": {
+      "title": "تسجيل إنفاق",
+      "amountLabel": "المبلغ المنفق ($)",
+      "amountPlaceholder": "0.00",
+      "descriptionLabel": "ماذا اشتريت؟",
+      "descriptionPlaceholder": "مثل: وجبات، كتب، ألعاب",
+      "categoryLabel": "الفئة (اختياري)",
+      "categoryPlaceholder": "اختر الفئة",
+      "categories": {
+        "food": "الطعام والمشروبات",
+        "entertainment": "الترفيه",
+        "shopping": "التسوق",
+        "transport": "النقل",
+        "other": "أخرى"
+      },
+      "notesLabel": "ملاحظات (اختياري)",
+      "notesPlaceholder": "تفاصيل إضافية...",
+      "submit": "تسجيل الإنفاق"
+    }
+  },
+  "activity": {
+    "title": "النشاط",
+    "spending": "المصاريف",
+    "requests": "الطلبات",
+    "goals": "الأهداف",
+    "spending_total": "إجمالي المصروف هذا الشهر",
+    "no_spending": "لا توجد مصاريف مسجلة بعد",
+    "no_requests": "لا توجد طلبات بعد",
+    "goal_target": "الهدف",
+    "of": "من",
+    "contribute": "المساهمة",
+    "goal_achieved": "تم تحقيق الهدف!",
+    "no_goals": "لم يتم تحديد أهداف بعد",
+    "create_goal": {
+      "title": "إنشاء هدف جديد",
+      "title_placeholder": "عنوان الهدف (مثلاً: هاتف جديد)",
+      "target_placeholder": "المبلغ المستهدف",
+      "deadline_placeholder": "الموعد النهائي",
+      "description_placeholder": "الوصف (اختياري)",
+      "cancel": "إلغاء",
+      "confirm": "إنشاء"
+    },
+    "contribute_goal": {
+      "title": "المساهمة في {{goal}}",
+      "message": "التقدم الحالي:",
+      "placeholder": "المبلغ المراد إضافته",
+      "cancel": "إلغاء",
+      "confirm": "إضافة"
+    }
+  },
+  "childSpending": {
+    "title": "مصاريف {{name}}",
+    "activityTitle": "نشاط {{name}}",
+    "activitySubtitle": "تتبع المصاريف والعادات المالية",
+    "overview": {
+      "title": "نظرة شهرية",
+      "balance": "الرصيد الحالي",
+      "spent": "المصروف هذا الشهر"
+    },
+    "budget": {
+      "label": "الميزانية الشهرية",
+      "remaining": "المتبقي"
+    },
+    "transactions": {
+      "title": "المعاملات الأخيرة"
+    },
+    "empty": {
+      "title": "لا توجد معاملات بعد",
+      "subtitle": "{{name}} لم يقم بأي عملية شراء هذا الشهر"
+    }
+  },
+  "dashboard-p": {
+    "welcome": "مرحباً بعودتك{{username}}",
+    "subtitle": "قم بإدارة مصروفات أطفالك",
+    "pendingRequests": "{{count}} طلب قيد الانتظار",
+    "tapToReview": "اضغط للمراجعة",
+    "quickActions": {
+      "title": "إجراءات سريعة",
+      "setAllowance": "تعيين المصروف",
+      "requests": "الطلبات"
+    },
+    "children": {
+      "title": "أطفالك",
+      "balance": "الرصيد",
+      "empty": "لم تتم إضافة أي أطفال بعد"
+    }
+  },
+  "setAllowance": {
+    "title": "تحديد المصروف",
+    "allowance": "مصروف",
+    "budget": "الميزانية",
+    "header": "إعطاء مصروف",
+    "subtitle": "أضف المال إلى رصيد طفلك",
+    "selectChild": "اختر الطفل",
+    "chooseChild": "اختر أحد الأطفال",
+    "amount": "المبلغ",
+    "note": "ملاحظة (اختياري)",
+    "notePlaceholder": "مثلاً: المصروف الأسبوعي",
+    "quickAmounts": "مبالغ سريعة",
+    "submit": "إعطاء المصروف"
+  },
+  "requests": {
+    "title": "طلبات المال",
+    "header": "الطلبات المعلقة",
+    "subtitle": "راجع ووافق على طلبات المال من أطفالك",
+    "reject": "رفض",
+    "approve": "موافقة",
+    "empty": {
+      "title": "كل شيء جاهز!",
+      "message": "لا توجد طلبات معلقة حالياً"
+    }
+  }
+}

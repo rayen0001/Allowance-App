@@ -1,0 +1,155 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>{{ 'auth.title' | transloco }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="auth-container">
+    <div class="auth-header">
+      <h1>{{ 'auth.welcome' | transloco }}</h1>
+      <p class="subtitle">{{ 'auth.subtitle' | transloco }}</p>
+      <img src="assets/logo.webp" alt="Loading GIF" />
+    </div>
+
+    <ion-segment [value]="authMode" (ionChange)="onAuthModeChange($event)" mode="ios">
+      <ion-segment-button value="login">
+        <ion-label>{{ 'auth.login' | transloco }}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="signup">
+        <ion-label>{{ 'auth.signup' | transloco }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <ion-card class="auth-card">
+      <ion-card-content>
+        <!-- Login Form -->
+        @if (authMode === 'login') {
+          <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+            <ion-item lines="none" class="input-item">
+              <ion-icon name="mail-outline" slot="start"></ion-icon>
+              <ion-input 
+                type="email" 
+                [placeholder]="'auth.email' | transloco"
+                formControlName="email"
+                autocomplete="email">
+              </ion-input>
+            </ion-item>
+
+            <ion-item lines="none" class="input-item">
+              <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+              <ion-input 
+                [type]="showLoginPassword ? 'text' : 'password'" 
+                [placeholder]="'auth.password' | transloco"
+                formControlName="password"
+                autocomplete="current-password">
+              </ion-input>
+              <ion-icon 
+                [name]="showLoginPassword ? 'eye-off-outline' : 'eye-outline'" 
+                slot="end"
+                (click)="toggleLoginPasswordVisibility()">
+              </ion-icon>
+            </ion-item>
+
+            <ion-button 
+              expand="block" 
+              type="submit" 
+              [disabled]="!loginForm.valid"
+              class="submit-btn">
+              {{ 'auth.login' | transloco }}
+            </ion-button>
+          </form>
+        }
+
+        <!-- Signup Form -->
+        @if (authMode === 'signup') {
+          <form [formGroup]="signupForm" (ngSubmit)="onSignup()">
+            <ion-segment [value]="userRole" (ionChange)="onRoleChange($event)" mode="ios" class="role-segment">
+              <ion-segment-button value="parent">
+                <ion-label>{{ 'auth.parent' | transloco }}</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="child">
+                <ion-label>{{ 'auth.child' | transloco }}</ion-label>
+              </ion-segment-button>
+            </ion-segment>
+
+            <ion-item lines="none" class="input-item">
+              <ion-icon name="person-outline" slot="start"></ion-icon>
+              <ion-input 
+                type="text" 
+                [placeholder]="'auth.name' | transloco"
+                formControlName="name"
+                autocomplete="name">
+              </ion-input>
+            </ion-item>
+
+            <ion-item lines="none" class="input-item">
+              <ion-icon name="mail-outline" slot="start"></ion-icon>
+              <ion-input 
+                type="email" 
+                [placeholder]="'auth.email' | transloco"
+                formControlName="email"
+                autocomplete="email">
+              </ion-input>
+            </ion-item>
+
+            <ion-item lines="none" class="input-item">
+              <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+              <ion-input 
+                [type]="showSignupPassword ? 'text' : 'password'" 
+                [placeholder]="'auth.password' | transloco"
+                formControlName="password"
+                autocomplete="new-password">
+              </ion-input>
+              <ion-icon 
+                [name]="showSignupPassword ? 'eye-off-outline' : 'eye-outline'" 
+                slot="end"
+                (click)="toggleSignupPasswordVisibility()">
+              </ion-icon>
+            </ion-item>
+
+            <ion-item lines="none" class="input-item">
+              <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+              <ion-input 
+                [type]="showConfirmPassword ? 'text' : 'password'" 
+                [placeholder]="'auth.confirm_password' | transloco"
+                formControlName="confirmPassword"
+                autocomplete="new-password">
+              </ion-input>
+              <ion-icon 
+                [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'" 
+                slot="end"
+                (click)="toggleConfirmPasswordVisibility()">
+              </ion-icon>
+            </ion-item>
+
+            @if (userRole === 'child') {
+              <ion-item lines="none" class="input-item">
+                <ion-icon name="link-outline" slot="start"></ion-icon>
+                <ion-input 
+                  type="text" 
+                  [placeholder]="'auth.parent_link_code' | transloco"
+                  formControlName="linkCode">
+                </ion-input>
+              </ion-item>
+            }
+
+            @if (signupForm.hasError('mismatch') && signupForm.get('confirmPassword')?.touched) {
+              <ion-text color="danger" class="error-text">
+                {{ 'auth.password_mismatch' | transloco }}
+              </ion-text>
+            }
+
+            <ion-button 
+              expand="block" 
+              type="submit" 
+              [disabled]="!signupForm.valid"
+              class="submit-btn">
+              {{ 'auth.signup' | transloco }}
+            </ion-button>
+          </form>
+        }
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

@@ -1,0 +1,205 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>{{ 'dashboard.title' | transloco }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/settings']">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (isLoading && recentTransactions.length === 0) {
+    <div class="loading-container">
+      <ion-spinner></ion-spinner>
+    </div>
+  } @else {
+    <div>
+      <!-- Balance Card -->
+      <div class="balance-section">
+        <div class="balance-card">
+          <p class="balance-label">{{ 'dashboard.balance.label' | transloco }} </p>
+          <h1 class="balance-amount"> {{currency}}{{ balance.toFixed(2) }} </h1>
+          <p class="balance-subtitle">{{ 'dashboard.balance.subtitle' | transloco }}</p>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <ion-card button (click)="goToRequestMoney()" class="action-card request-card">
+          <ion-card-content>
+            <ion-icon name="hand-right" color="primary"></ion-icon>
+            <span>{{ 'dashboard.actions.request' | transloco }}</span>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card button (click)="goToSpend()" class="action-card spend-card">
+          <ion-card-content>
+            <ion-icon name="cart" color="danger"></ion-icon>
+            <span>{{ 'dashboard.actions.spend' | transloco }}</span>
+          </ion-card-content>
+        </ion-card>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="section-header">
+        <h2>{{ 'dashboard.recent.title' | transloco }}</h2>
+        <ion-button fill="clear" size="small" (click)="goToTransactions()">
+          {{ 'dashboard.recent.viewAll' | transloco }}
+          <ion-icon slot="end" name="chevron-forward"></ion-icon>
+        </ion-button>
+      </div>
+
+      @for (transaction of recentTransactions; track transaction._id) {
+        <ion-card class="transaction-card">
+          <ion-card-content>
+            <div class="transaction-item">
+              <div [class]="'transaction-icon ' + transaction.type">
+                <ion-icon [name]="getTransactionIcon(transaction)"></ion-icon>
+              </div>
+              <div class="transaction-info">
+                <h3>{{ transaction.description }}</h3>
+                <p>{{ formatDate(transaction.date) }}</p>
+              </div>
+              <div [class]="'transaction-amount ' + transaction.type">
+                {{ transaction.type === 'in' ? '+' : '-' }}{{currency}}{{ transaction.amount.toFixed(2) }}
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+
+      @if (recentTransactions.length === 0) {
+        <ion-card class="empty-state">
+          <ion-card-content>
+            <ion-icon name="receipt-outline"></ion-icon>
+            <p>{{ 'dashboard.recent.empty' | transloco }}</p>
+          </ion-card-content>
+        </ion-card>
+      }
+    </div>
+  }
+
+  <!-- Request Money Modal -->
+  <ion-modal [isOpen]="isRequestMoneyModalOpen" (didDismiss)="closeRequestMoneyModal()" [backdropDismiss]="true" class="compact-modal">
+    <ng-template>
+      <div class="modal-wrapper">
+        <ion-card class="modal-card">
+          <ion-card-header>
+            <div class="modal-header">
+              <ion-card-title>{{ 'dashboard.request.title' | transloco }}</ion-card-title>
+              <ion-button fill="clear" (click)="closeRequestMoneyModal()">
+                <ion-icon slot="icon-only" name="close"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-card-header>
+          
+          <ion-card-content>
+            <ion-item lines="none">
+              <ion-label position="stacked">{{ 'dashboard.request.amountLabel' | transloco }}</ion-label>
+              <ion-input
+                type="number"
+                [(ngModel)]="requestAmount"
+                [placeholder]="'dashboard.request.amountPlaceholder' | transloco"
+                inputmode="decimal"
+              ></ion-input>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label position="stacked">{{ 'dashboard.request.reasonLabel' | transloco }}</ion-label>
+              <ion-textarea
+                [(ngModel)]="requestReason"
+                [placeholder]="'dashboard.request.reasonPlaceholder' | transloco"
+                rows="4"
+              ></ion-textarea>
+            </ion-item>
+
+            <ion-button
+              expand="block"
+              (click)="sendRequest()"
+              [disabled]="!requestAmount || !requestReason || isLoading"
+              class="ion-margin-top"
+            >
+              @if (isLoading) {
+                <ion-spinner slot="start"></ion-spinner>
+              }
+              {{ 'dashboard.request.send' | transloco }}
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </ng-template>
+  </ion-modal>
+
+  <!-- Record Spending Modal -->
+  <ion-modal [isOpen]="isRecordSpendingModalOpen" (didDismiss)="closeRecordSpendingModal()" [backdropDismiss]="true" class="compact-modal">
+    <ng-template>
+      <div class="modal-wrapper">
+        <ion-card class="modal-card">
+          <ion-card-header>
+            <div class="modal-header">
+              <ion-card-title>{{ 'dashboard.spend.title' | transloco }}</ion-card-title>
+              <ion-button fill="clear" (click)="closeRecordSpendingModal()">
+                <ion-icon slot="icon-only" name="close"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-card-header>
+          
+          <ion-card-content>
+            <ion-item lines="none">
+              <ion-label position="stacked">{{ 'dashboard.spend.amountLabel' | transloco }}</ion-label>
+              <ion-input
+                type="number"
+                [(ngModel)]="spendAmount"
+                [placeholder]="'dashboard.spend.amountPlaceholder' | transloco"
+                inputmode="decimal"
+              ></ion-input>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label position="stacked">{{ 'dashboard.spend.descriptionLabel' | transloco }}</ion-label>
+              <ion-input
+                [(ngModel)]="spendDescription"
+                [placeholder]="'dashboard.spend.descriptionPlaceholder' | transloco"
+              ></ion-input>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label position="stacked">{{ 'dashboard.spend.categoryLabel' | transloco }}</ion-label>
+              <ion-select [(ngModel)]="spendCategory" [placeholder]="'dashboard.spend.categoryPlaceholder' | transloco">
+                <ion-select-option value="food">{{ 'dashboard.spend.categories.food' | transloco }}</ion-select-option>
+                <ion-select-option value="entertainment">{{ 'dashboard.spend.categories.entertainment' | transloco }}</ion-select-option>
+                <ion-select-option value="shopping">{{ 'dashboard.spend.categories.shopping' | transloco }}</ion-select-option>
+                <ion-select-option value="transport">{{ 'dashboard.spend.categories.transport' | transloco }}</ion-select-option>
+                <ion-select-option value="other">{{ 'dashboard.spend.categories.other' | transloco }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label position="stacked">{{ 'dashboard.spend.notesLabel' | transloco }}</ion-label>
+              <ion-textarea
+                [(ngModel)]="spendNotes"
+                [placeholder]="'dashboard.spend.notesPlaceholder' | transloco"
+                rows="3"
+              ></ion-textarea>
+            </ion-item>
+
+            <ion-button
+              expand="block"
+              (click)="recordSpending()"
+              [disabled]="!spendAmount || !spendDescription || isLoading"
+              color="danger"
+              class="ion-margin-top"
+            >
+              @if (isLoading) {
+                <ion-spinner slot="start"></ion-spinner>
+              }
+              {{ 'dashboard.spend.submit' | transloco }}
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </ng-template>
+  </ion-modal>
+</ion-content>

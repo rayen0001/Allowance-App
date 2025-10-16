@@ -1,0 +1,123 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'childSpending.title' | transloco:{ name: child?.name || '' } }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/settings']">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (isLoading) {
+    <div class="loading-container">
+      <ion-spinner></ion-spinner>
+    </div>
+  }
+
+  @if (child && !isLoading) {
+    <div class="page-header">
+      <h1>{{ 'childSpending.activityTitle' | transloco:{ name: child.name } }}</h1>
+      <p>{{ 'childSpending.activitySubtitle' | transloco }}</p>
+    </div>
+
+    <!-- Overview Card -->
+    <ion-card class="overview-card">
+      <ion-card-header>
+        <ion-card-title>{{ 'childSpending.overview.title' | transloco }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <ion-icon name="wallet" color="primary"></ion-icon>
+            <div class="stat-content">
+              <span class="stat-label">{{ 'childSpending.overview.balance' | transloco }}</span>
+              <span class="stat-value">{{currency}}{{ child.balance.toFixed(2) }}</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <ion-icon name="trending-down" [color]="getSpendingColor()"></ion-icon>
+            <div class="stat-content">
+              <span class="stat-label">{{ 'childSpending.overview.spent' | transloco }}</span>
+              <span class="stat-value">{{currency}}{{ child.monthlySpent.toFixed(2) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="budget-section">
+          <div class="budget-header">
+            <span class="budget-label">{{ 'childSpending.budget.label' | transloco }}</span>
+            <span class="budget-amount">
+              {{currency}}{{ getRemainingBudget().toFixed(2) }} {{ 'childSpending.budget.remaining' | transloco }}
+            </span>
+          </div>
+          <ion-progress-bar 
+            [value]="getSpendingPercentage() / 100" 
+            [color]="getSpendingColor()">
+          </ion-progress-bar>
+          <div class="budget-footer">
+            <span>{{currency}}{{ child.monthlySpent.toFixed(2) }}</span>
+            <span>{{currency}}{{ child.monthlyBudget.toFixed(2) }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Transactions List -->
+    <div class="transactions-section">
+      <h2>{{ 'childSpending.transactions.title' | transloco }}</h2>
+      
+      @for (transaction of child.transactions; track transaction._id) {
+        <ion-card class="transaction-card">
+          <ion-card-content>
+            <div class="transaction-row">
+              <div class="transaction-icon" [class]="'icon-' + (transaction.category || 'other')">
+                <ion-icon [name]="getCategoryIcon(transaction.category)"></ion-icon>
+              </div>
+              <div class="transaction-details">
+                <h3>{{ transaction.description }}</h3>
+                <div class="transaction-meta">
+                  <ion-badge [color]="getCategoryColor(transaction.category)">
+                    {{ transaction.category || 'other' }}
+                  </ion-badge>
+                  <span class="transaction-datetime">
+                    {{ formatDate(transaction.date) }}
+                  </span>
+                </div>
+                @if (transaction.notes) {
+                  <p class="transaction-notes">
+                    {{ transaction.notes }}
+                  </p>
+                }
+              </div>
+<div
+  class="transaction-amount"
+  [ngClass]="{
+    'positive': transaction.type === 'in',
+    'negative': transaction.type !== 'in'
+  }"
+>
+  {{ transaction.type === 'in' ? '+' : '-' }}{{currency}}{{ transaction.amount.toFixed(2) }}
+</div>
+
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+
+      @if (child.transactions.length === 0) {
+        <ion-card class="empty-state">
+          <ion-card-content>
+            <ion-icon name="receipt-outline"></ion-icon>
+            <h2>{{ 'childSpending.empty.title' | transloco }}</h2>
+            <p>{{ 'childSpending.empty.subtitle' | transloco:{ name: child.name } }}</p>
+          </ion-card-content>
+        </ion-card>
+      }
+    </div>
+  }
+</ion-content>

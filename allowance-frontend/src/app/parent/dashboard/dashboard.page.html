@@ -1,0 +1,89 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title></ion-title>
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/settings']">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="dashboard-header">
+<p>{{ 'dashboard-p.welcome' | transloco: { username: username } }}</p>
+    <p>{{ 'dashboard-p.subtitle' | transloco }}</p>
+  </div>
+
+  <!-- Pending Requests Alert -->
+  @if (pendingRequests.length > 0) {
+    <ion-card class="alert-card" button (click)="goToRequests()">
+      <ion-card-content>
+        <div class="alert-content">
+          <ion-icon name="notifications" color="warning"></ion-icon>
+          <div class="alert-text">
+            <strong>
+              {{ 'dashboard-p.pendingRequests' | transloco:{ count: pendingRequests.length } }}
+            </strong>
+            <p>{{ 'dashboard-p.tapToReview' | transloco }}</p>
+          </div>
+          <ion-icon name="chevron-forward"></ion-icon>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  }
+
+  <!-- Quick Actions -->
+  <div class="section-header">
+    <h2>{{ 'dashboard-p.quickActions.title' | transloco }}</h2>
+  </div>
+
+  <div class="quick-actions">
+    <ion-card button (click)="goToSetAllowance()" class="action-card">
+      <ion-card-content>
+        <ion-icon name="cash" color="success"></ion-icon>
+        <span>{{ 'dashboard-p.quickActions.setAllowance' | transloco }}</span>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card button (click)="goToRequests()" class="action-card">
+      <ion-card-content>
+        <ion-icon name="checkmark-circle" color="primary"></ion-icon>
+        <span>{{ 'dashboard-p.quickActions.requests' | transloco }}</span>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Children List -->
+  <div class="section-header">
+    <h2>{{ 'dashboard-p.children.title' | transloco }}</h2>
+  </div>
+
+  @for (child of children; track child._id) {
+    <ion-card button (click)="viewChild(child._id)">
+      <ion-card-content>
+        <div class="child-item">
+          <div class="child-avatar">
+            <ion-icon name="person"></ion-icon>
+          </div>
+          <div class="child-info">
+            <h3>{{ child.name }}</h3>
+            <p class="child-balance" [class.positive]="child.balance >= 0">
+              {{ 'dashboard-p.children.balance' | transloco }}: {{currency}} {{ child.balance.toFixed(2) }}
+            </p>
+          </div>
+          <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  }
+
+  @if (children.length === 0) {
+    <ion-card class="empty-state">
+      <ion-card-content>
+        <ion-icon name="people-outline"></ion-icon>
+        <p>{{ 'dashboard-p.children.empty' | transloco }}</p>
+      </ion-card-content>
+    </ion-card>
+  }
+</ion-content>

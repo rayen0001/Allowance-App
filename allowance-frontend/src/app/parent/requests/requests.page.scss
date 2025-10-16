@@ -1,0 +1,126 @@
+.page-header {
+  padding: 24px 16px;
+  background: linear-gradient(135deg, var(--ion-color-primary) 0%, var(--ion-color-primary-shade) 100%);
+  color: white;
+  border-radius:0px 0px 30px 30px;
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+  }
+
+  p {
+    font-size: 14px;
+    margin: 0;
+    opacity: 0.9;
+  }
+}
+
+.request-card {
+  margin: 16px;
+
+  .request-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+
+    .child-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .child-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--ion-color-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        ion-icon {
+          font-size: 24px;
+          color: var(--ion-color-medium);
+        }
+      }
+
+      h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0 0 4px 0;
+        color: var(--ion-color-dark);
+      }
+
+      .request-time {
+        font-size: 12px;
+        color: var(--ion-color-medium);
+        margin: 0;
+      }
+    }
+
+    .request-amount {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ion-color-primary);
+    }
+  }
+
+  .request-reason {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    background: var(--ion-color-light);
+    border-radius: 8px;
+    margin-bottom: 16px;
+
+    ion-icon {
+      font-size: 20px;
+      color: var(--ion-color-medium);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--ion-color-dark);
+      margin: 0;
+      line-height: 1.5;
+    }
+  }
+
+  .request-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+}
+
+.empty-state {
+  margin: 48px 16px;
+  text-align: center;
+
+  ion-card-content {
+    padding: 48px 24px;
+
+    ion-icon {
+      font-size: 80px;
+      color: var(--ion-color-success);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+      color: var(--ion-color-dark);
+    }
+
+    p {
+      font-size: 16px;
+      color: var(--ion-color-medium);
+      margin: 0;
+    }
+  }
+}

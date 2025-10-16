@@ -1,0 +1,7 @@
+{
+  "name": "allowance-frontend",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

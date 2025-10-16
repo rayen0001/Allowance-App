@@ -1,0 +1,309 @@
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+.page-header {
+  padding: 24px 16px 16px;
+  background: linear-gradient(135deg, var(--ion-color-tertiary) 0%, var(--ion-color-tertiary-shade) 100%);
+  color: white;
+  margin-bottom: 16px;
+  border-radius:0px 0px 30px 30px;
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+  }
+}
+
+// Overview Card
+.overview-card {
+  margin: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: var(--ion-card-background);
+
+  ion-card-header {
+    padding-bottom: 12px;
+
+    ion-card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ion-text-color);
+    }
+  }
+
+  ion-card-content {
+    padding: 16px;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--ion-color-step-50, #f7f7f7);
+  border-radius: 12px;
+
+  ion-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+  }
+
+  .stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--ion-color-medium);
+    font-weight: 500;
+  }
+
+  .stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ion-text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.budget-section {
+  padding: 16px;
+  background: var(--ion-color-step-50, #f7f7f7);
+  border-radius: 12px;
+
+  .budget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+
+    .budget-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ion-text-color);
+    }
+
+    .budget-amount {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ion-color-medium);
+    }
+  }
+
+  ion-progress-bar {
+    height: 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  .budget-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ion-color-medium);
+    font-weight: 500;
+  }
+}
+
+// Transactions Section
+.transactions-section {
+  padding: 0 16px 16px;
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ion-text-color);
+  }
+}
+
+.transaction-card {
+  margin-bottom: 12px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  background: var(--ion-card-background);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  ion-card-content {
+    padding: 16px;
+  }
+}
+
+.transaction-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.transaction-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 22px;
+    color: white;
+  }
+
+  &.icon-food {
+    background: linear-gradient(135deg, #ff9800, #f57c00);
+  }
+
+  &.icon-entertainment {
+    background: linear-gradient(135deg, #9c27b0, #7b1fa2);
+  }
+
+  &.icon-shopping {
+    background: linear-gradient(135deg, #2196f3, #1976d2);
+  }
+
+  &.icon-transport {
+    background: linear-gradient(135deg, #00bcd4, #0097a7);
+  }
+
+  &.icon-education {
+    background: linear-gradient(135deg, #4caf50, #388e3c);
+  }
+}
+
+.transaction-details {
+  flex: 1;
+  min-width: 0;
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ion-text-color);
+  }
+
+  .transaction-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+
+    ion-badge {
+      font-size: 11px;
+      padding: 4px 8px;
+      text-transform: capitalize;
+    }
+
+    .transaction-datetime {
+      font-size: 12px;
+      color: var(--ion-color-medium);
+    }
+  }
+
+  .transaction-notes {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--ion-color-step-600, #666666);
+    font-style: italic;
+  }
+}
+
+.transaction-amount {
+  font-weight: 600;
+  font-size: 1.1rem;
+  &.positive {
+    color: #2ecc71; // green
+  }
+  &.negative {
+    color: #e74c3c; // red
+  }
+}
+
+
+// Empty State
+.empty-state {
+  margin-top: 40px;
+  border-radius: 12px;
+  text-align: center;
+  background: var(--ion-card-background);
+
+  ion-card-content {
+    padding: 48px 24px;
+  }
+
+  ion-icon {
+    font-size: 80px;
+    color: var(--ion-color-medium);
+    opacity: 0.5;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ion-text-color);
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ion-color-medium);
+  }
+}
+
+// Responsive Design
+@media (min-width: 768px) {
+  .overview-card {
+    margin: 16px auto;
+    max-width: 600px;
+  }
+
+  .transactions-section {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 16px 16px;
+  }
+
+  .transaction-card {
+    max-width: 600px;
+  }
+}
+
+// Dark mode adjustments using CSS variables
+@media (prefers-color-scheme: dark) {
+  .transaction-card,
+  .overview-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+  }
+}

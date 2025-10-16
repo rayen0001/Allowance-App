@@ -1,0 +1,83 @@
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 20px;
+  justify-content: center;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 32px;
+
+  h1 {
+    font-size: 32px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    color: var(--ion-color-dark);
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--ion-color-medium);
+    margin: 0;
+  }
+}
+
+ion-segment {
+  margin-bottom: 24px;
+  --background: var(--ion-color-light);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.auth-card {
+  box-shadow: none;
+  border-radius: 16px;
+  margin: 0;
+
+  ion-card-content {
+    padding: 24px 20px;
+  }
+}
+
+.role-segment {
+  margin-bottom: 20px;
+  --background: var(--ion-color-light);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.input-item {
+  --background: var(--ion-color-light);
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+
+  ion-icon {
+    color: var(--ion-color-medium);
+    margin-right: 12px;
+    font-size: 20px;
+  }
+
+  ion-input {
+    --padding-start: 0;
+    font-size: 15px;
+  }
+}
+img {
+  max-width: 200px;
+  margin: 0 auto;
+  display: block;
+}
+
+.submit-btn {
+  margin-top: 24px;
+  --border-radius: 12px;
+  height: 48px;
+  font-weight: 600;
+  text-transform: none;
+  font-size: 16px;
+}

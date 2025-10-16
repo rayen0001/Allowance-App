@@ -1,0 +1,42 @@
+<ion-content class="ion-padding">
+  <div class="pin-lock-container">
+    <div class="logo-section">
+      <ion-icon name="lock-closed-outline" class="lock-icon"></ion-icon>
+<h1>{{ 'pinLock.title' | transloco }}</h1>
+<p>{{ 'pinLock.subtitle' | transloco }}</p>
+    </div>
+
+    <div class="pin-dots" [class.shake]="isError">
+      @for (dot of getPinDots(6); track $index) {
+        <div 
+          class="pin-dot" 
+          [class.filled]="$index < pinInput.length"
+          [class.error]="isError">
+        </div>
+      }
+    </div>
+
+    @if (isError) {
+      <p class="error-message">Incorrect PIN. Try again.</p>
+    }
+
+    <div class="pin-pad">
+      @for (row of [[1,2,3], [4,5,6], [7,8,9]]; track $index) {
+        <div class="pin-row">
+          @for (num of row; track num) {
+            <button class="pin-button" (click)="onPinDigitInput(num.toString())">
+              {{ num }}
+            </button>
+          }
+        </div>
+      }
+      <div class="pin-row">
+        <button class="pin-button invisible"></button>
+        <button class="pin-button" (click)="onPinDigitInput('0')">0</button>
+        <button class="pin-button" (click)="onPinBackspace()">
+          <ion-icon name="backspace-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</ion-content>
